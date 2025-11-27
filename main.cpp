@@ -19,6 +19,7 @@ int main(){
             player.draw();
             
             DrawText(std::format("FPS: {}", GetFPS()).c_str(), 5, 5, 20, WHITE);
+            DrawText("Use arrow keys to move", 500, 240, 20, BLACK);
         EndDrawing();
     }
     CloseWindow(); 
