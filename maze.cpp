@@ -49,7 +49,6 @@ void Maze::load_maze(const std::string& maze_file){
             TileType type{static_cast<TileType>(value)};
             tile_row.push_back({
                 .type = type,
-                .coord = {c, r},
                 .position = {c*TILE_WIDTH, r*TILE_HEIGHT}
             });
             if (type == START){

@@ -51,6 +51,8 @@ void Player::turn(const PlayerState to_state){
 
 void Player::walk_update(){
     if(state == STANDING) {return;}
+
+    //监测是否已经到达目标点
     if(constexpr float epsilon{0.001F};
             std::fabs(target_position.x - position.x) <= epsilon
             && std::fabs(target_position.y - position.y) <= epsilon){
@@ -58,9 +60,12 @@ void Player::walk_update(){
         return;
     }
 
+    //根据目标和当前位置计算速度向量
     auto direction {Vector2Subtract(target_position, position)};
     direction = Vector2Normalize(direction);
     auto velocity = Vector2Scale(direction, speed*GetFrameTime());
+
+    // 更新当前位置
     position = Vector2Add(position, velocity);
 }
 
@@ -68,7 +73,8 @@ void Player::control_update(){
     if(state != STANDING) {return;}
 
     Coordinate target_coor{curr_coor};
-         
+    
+    // 检测是否按下方向键
     if(IsKeyDown(KEY_DOWN)){
         if(state != DOWN){turn(DOWN);}
         ++target_coor.y;
@@ -81,10 +87,13 @@ void Player::control_update(){
     }else if(IsKeyDown(KEY_UP)){
         if(state != UP){turn(UP);}
         --target_coor.y;
+    }else{
+        return;
     }
 
     if(maze.get_tile_type(target_coor) == WALL){return;}
 
+    //更新目标位置和当前位置
     target_position = maze.get_tile_position(target_coor);
     curr_coor = target_coor;
 }

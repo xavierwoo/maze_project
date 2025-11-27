@@ -19,7 +19,6 @@ struct Coordinate{
 
 struct Tile{
     TileType type;
-    Coordinate coord;
     Vector2 position;
 };
 
@@ -27,7 +26,6 @@ struct Maze{
 private:
     std::unordered_map<TileType, Texture2D> textures;
     std::vector<std::vector<Tile>> tiles;
-
     Coordinate start_coord{-1, -1};
     Coordinate end_coord{-1, -1};
 
@@ -39,9 +37,7 @@ public:
     ~Maze();
 
     void draw() const;
-
     auto get_start_coord() const -> Coordinate;
-
     auto get_tile_type(Coordinate) const -> TileType;
     auto get_tile_position(Coordinate) const -> Vector2;
 };
