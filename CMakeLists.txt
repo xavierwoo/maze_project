@@ -17,6 +17,8 @@ add_executable(game
         main.cpp
         maze.h
         maze.cpp
+        player.h
+        player.cpp
 )
 
 target_link_libraries(game raylib)

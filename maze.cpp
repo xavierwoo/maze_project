@@ -4,9 +4,6 @@
 #include <format>
 #include <utility>
 
-constexpr float TILE_WIDTH{48.0F};
-constexpr float TILE_HEIGHT{48.0F};
-
 // 将所有迷宫图片读入显存
 void Maze::load_textures(){
     Image end_image = LoadImage("../assets/end.png");
@@ -55,6 +52,12 @@ void Maze::load_maze(const std::string& maze_file){
                 .coord = {c, r},
                 .position = {c*TILE_WIDTH, r*TILE_HEIGHT}
             });
+            if (type == START){
+                start_coord = {c, r};
+            }
+            if (type == END){
+                end_coord = {c, r};
+            }
         }
         tiles.push_back(std::move(tile_row));
     }
@@ -80,4 +83,16 @@ void Maze::draw() const {
             DrawTextureV(texture_it->second, tile.position, WHITE);
         }
     }
+}
+
+auto Maze::get_start_coord() const -> Coordinate{
+    return start_coord;
+}
+
+auto Maze::get_tile_type(const Coordinate coor) const -> TileType{
+    return tiles[coor.y][coor.x].type;
+}
+
+auto Maze::get_tile_position(const Coordinate coor) const -> Vector2{
+    return tiles[coor.y][coor.x].position;
 }
