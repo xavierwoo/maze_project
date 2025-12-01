@@ -15,6 +15,7 @@ Player::Player(const Maze& m): maze(m){
 }
 
 Player::~Player(){
+    // 将角色贴图从显存中删除
     UnloadTexture(texture);
 }
 
@@ -40,20 +41,20 @@ void Player::draw() const {
 }
 
 void Player::turn(const PlayerState to_state){
-    if (state != to_state){
-        state = to_state;
-        curr_frame = 0;
-        curr_frame_rectangle.x = 0;
-        curr_frame_rectangle.y = static_cast<int>(to_state) * TILE_HEIGHT;
-        timer = 0.0F;
-    }
+    if (state == to_state){return;}
+
+    state = to_state;
+    curr_frame = 0;
+    curr_frame_rectangle.x = 0;
+    curr_frame_rectangle.y = static_cast<int>(to_state) * TILE_HEIGHT;
+    timer = 0.0F;
 }
 
 void Player::walk_update(){
     if(state == STANDING) {return;}
 
     //监测是否已经到达目标点
-    if(constexpr float epsilon{0.001F};
+    if(constexpr float epsilon{0.001F}; // 浮点数不能直接判断等于，需要使用误差判断
             std::fabs(target_position.x - position.x) <= epsilon
             && std::fabs(target_position.y - position.y) <= epsilon){
         state = STANDING;
