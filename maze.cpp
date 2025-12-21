@@ -4,7 +4,9 @@
 #include <format>
 #include <utility>
 
-// 将所有迷宫图片读入显存
+/*
+    将所有迷宫图片读入显存
+*/
 void Maze::load_textures(){
     Image end_image = LoadImage("../assets/end.png");
     textures[END] = LoadTextureFromImage(end_image);
@@ -31,6 +33,11 @@ void Maze::load_textures(){
     UnloadImage(lava_image);
 }
 
+/*
+    读取迷宫文件
+    参数
+        maze_file：迷宫文本文件
+*/
 void Maze::load_maze(const std::string& maze_file){
     std::ifstream ifs(maze_file);
     if(!ifs.is_open()){
@@ -75,6 +82,9 @@ Maze::~Maze(){
     }
 }
 
+/*
+    在屏幕上绘制迷宫
+*/
 void Maze::draw() const {
     for(const auto& row : tiles){
         for(const auto& tile : row){
@@ -84,14 +94,33 @@ void Maze::draw() const {
     }
 }
 
+/*
+    获得起点坐标
+    返回值
+        起点的坐标
+*/
 auto Maze::get_start_coord() const -> Coordinate{
     return start_coord;
 }
 
+/*
+    获得地块类型
+    参数
+        coor：地块坐标
+    返回值
+        coor位置地块的类型
+*/
 auto Maze::get_tile_type(const Coordinate coor) const -> TileType{
     return tiles[coor.y][coor.x].type;
 }
 
+/*
+    获得地块的屏幕位置
+    参数
+        coor：地块坐标
+    返回值
+        coor位置地块的屏幕显示位置
+*/
 auto Maze::get_tile_position(const Coordinate coor) const -> Vector2{
     return tiles[coor.y][coor.x].position;
 }
